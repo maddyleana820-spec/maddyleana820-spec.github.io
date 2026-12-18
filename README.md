@@ -20,3 +20,6 @@ Near the top of the first `<script>` in `index.html`:
 ```js
 const ME = { email: "...", linkedin: "...", github: "..." };
 ```
+
+## License
+The code is released under the [MIT License](LICENSE). The portrait (`leana.webp`) and personal details are not covered by it: please don't reuse them.
