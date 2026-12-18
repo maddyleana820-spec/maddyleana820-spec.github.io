@@ -10,16 +10,18 @@ An interactive 3D portfolio: a crystal-glass human spine wrapped in neon blossom
 - Falls back to a simple glass column on devices without WebGL and respects "reduce motion".
 
 ## Files
-- `index.html` — the whole site
-- `leana.webp` — portrait
-- `.nojekyll` — tells GitHub Pages to serve the files as they are
+- `index.html` — the whole site. All content is plain HTML inside `<main id="front">` (one `<section class="card">` per page), so search engines and AI engines can read it without running JavaScript.
+- `leana.webp` — portrait · `og.jpg` — share preview (1200×630) · `favicon.svg`, `apple-touch-icon.png`, `icon-512.png`, `site.webmanifest` — icons
+- `robots.txt`, `sitemap.xml` — for search engines · `llms.txt` — plain-text summary for AI answer engines
+- `vercel.json` — caching and security headers when hosted on Vercel · `.nojekyll` — serve files as-is on GitHub Pages
 
-## Editing contact details
-Near the top of the first `<script>` in `index.html`:
+## SEO / AEO notes
+- Structured data (JSON-LD) in the `<head>`: WebSite, ProfilePage, Person, ItemList of projects, FAQPage.
+- The canonical address is https://maddyleana820-spec.github.io/ (the Vercel copy points to it).
+- Google Search Console: paste the verification `<meta name="google-site-verification" …>` tag below the comment that marks its place in the `<head>`, then submit `sitemap.xml`.
 
-```js
-const ME = { email: "...", linkedin: "...", github: "..." };
-```
+## Editing
+Change the text inside the matching `<section class="card">` in `index.html`. The contact form's address is `const ME = { email: … }` near the top of the first `<script>`.
 
 ## License
 The code is released under the [MIT License](LICENSE). The portrait (`leana.webp`) and personal details are not covered by it: please don't reuse them.

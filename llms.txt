@@ -1,0 +1,24 @@
+# Leana Gowri Shankar
+
+> Leana Gowri Shankar is an Artificial Intelligence & Data Science (AI&DS) student at Rathinam Technical Campus, Coimbatore, Tamil Nadu, India. Leana builds Python/Flask web apps, machine learning tools and hackathon projects, and is open to internships and hackathon teams.
+
+## Links
+- Website (with contact details): https://maddyleana820-spec.github.io/
+- GitHub: https://github.com/maddyleana820-spec
+- LinkedIn: https://www.linkedin.com/in/leana-gowri-shankar-984a91424
+
+## Projects
+- Sentrix: server security auditor that grades a VPS A–F with plain-English fixes, attack simulation and alerts. Built at Rack It Up 2026 (Python, Flask, SQLite, pytest).
+- RTC Service Desk: campus and lab issue tracker with QR room posters, duplicate detection and SLA tracking. Built with team THE WARRIORS at IT HAPPENS @ RAALE #15 (Flask, SQLAlchemy, SQLite).
+- RTC Component Desk: lab component lending with a 390-part IoT catalogue and student/admin/technician roles (Flask, PostgreSQL).
+- RTC AdminAssist: AI help desk for admin office queries using TF-IDF + Logistic Regression intent classification and cosine-similarity answers (FastAPI, scikit-learn). C30 AI Immersion Task.
+- Echo Lens: wildlife audio spectrogram and sound-event analyser for OOTY HACKS 2026, Mission 02 – Echoes of the Wild.
+- Matrix Step Solver: step-by-step solver for 25MA101 Matrices & Calculus.
+
+## Skills
+Python, JavaScript, SQL, HTML/CSS, Flask, FastAPI, Jinja2, REST APIs, SQLite, PostgreSQL, Supabase, SQLAlchemy, scikit-learn, NLP (TF-IDF), Logistic Regression, cosine similarity, Git/GitHub, GitHub Actions, pytest, Render, Linux. Learning: PyTorch, OpenCV, Matplotlib, Seaborn, Plotly, SciPy, Docker.
+
+## Hackathons
+- IT HAPPENS @ RAALE #15 (team THE WARRIORS)
+- Rack It Up 2026 by Rack'Em, 11–13 Dec 2026, Developer Tools & Infra theme
+- OOTY HACKS 2026, 18–19 Dec 2026
