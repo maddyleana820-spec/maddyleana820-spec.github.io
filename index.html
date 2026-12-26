@@ -295,6 +295,7 @@ footer{position:relative;z-index:5;padding:30px max(4vw,18px);color:var(--mute);
       <div class="row2"><label for="cname">Your name<input id="cname" autocomplete="name" placeholder="Priya S"></label><label for="cmail">Your email<input id="cmail" type="email" autocomplete="email" placeholder="priya@example.com"></label></div>
       <label for="cmsg">Message<textarea id="cmsg" placeholder="Hackathon team-up, internship, or a project…"></textarea></label>
       <div class="btns" style="margin-top:8px"><button class="pill" type="submit">Send message <i></i></button></div>
+      <input type="checkbox" name="botcheck" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0">
       <p id="out" role="status"></p>
     </form>
     <p class="sig" data-r style="--d:4">Leana</p>
@@ -306,6 +307,8 @@ footer{position:relative;z-index:5;padding:30px max(4vw,18px);color:var(--mute);
 <script>
 {
 const ME = { email: "maddyleana820@gmail.com" };
+/* Web3Forms access key (safe to publish: it can only send messages to Leana). Empty = fall back to the email app. */
+const W3F_KEY = "";
 const $ = s => document.querySelector(s);
 const root = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -406,14 +409,32 @@ setTimeout(begin, reduce ? 0 : 2600);
 /* contact */
 $('#cform').addEventListener('submit', async e => {
   e.preventDefault();
-  const out = $('#out'), name = $('#cname').value.trim(), mail = $('#cmail').value.trim(), msg = $('#cmsg').value.trim();
-  if (!name || !/^\S+@\S+\.\S+$/.test(mail) || !msg) { out.className = 'show'; out.textContent = 'Please add your name, a valid email and a message.'; return; }
-  const text = `Hi Leana,\n\n${msg}\n\nFrom: ${name} <${mail}>`;
-  let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+  const out = $('#out'), btn = e.target.querySelector('button[type=submit]');
+  const name = $('#cname').value.trim(), mail = $('#cmail').value.trim(), msg = $('#cmsg').value.trim();
   out.className = 'show';
-  out.textContent = `Thanks ${name}! Your email app should open with the message ready${ok ? ' (it is also copied)' : ''}.`;
-  location.href = `mailto:${ME.email}?subject=${encodeURIComponent('Portfolio enquiry')}&body=${encodeURIComponent(text)}`;
+  if (!name || !/^\S+@\S+\.\S+$/.test(mail) || !msg) { out.textContent = 'Please add your name, a valid email and a message.'; return; }
+  if ($('#botcheck').checked) return;
+  const text = `Hi Leana,\n\n${msg}\n\nFrom: ${name} <${mail}>`;
+  const viaMail = async () => {
+    let ok = false; try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {}
+    out.textContent = `Thanks ${name}! Your email app should open with the message ready${ok ? ' (it is also copied)' : ''}.`;
+    location.href = `mailto:${ME.email}?subject=${encodeURIComponent('Portfolio enquiry')}&body=${encodeURIComponent(text)}`;
+  };
+  if (!W3F_KEY) return viaMail();
+  btn.disabled = true; const label = btn.innerHTML; btn.textContent = 'Sending…'; out.textContent = '';
+  try {
+    const r = await fetch('https://api.web3forms.com/submit', {method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+      body: JSON.stringify({access_key: W3F_KEY, subject: `Portfolio enquiry from ${name}`, from_name: 'Leana portfolio', name, email: mail, message: msg, replyto: mail})});
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok || j.success === false) throw new Error(j.message || 'failed');
+    out.textContent = `Thanks ${name}! Your message reached Leana — expect a reply at ${mail}.`;
+    e.target.reset();
+  } catch (_) {
+    out.textContent = 'Could not send just now — opening your email app instead.';
+    setTimeout(viaMail, 900);
+  } finally { btn.disabled = false; btn.innerHTML = label; }
 });
+
 }
 </script>
 

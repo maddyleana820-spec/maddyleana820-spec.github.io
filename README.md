@@ -26,5 +26,7 @@ The earlier glass-spine design is kept at [`/spine.html`](https://maddyleana820-
 ## Editing
 Change the text inside the matching `<section class="ch">` in `index.html`. The contact form's address is `const ME = { email: … }` near the top of the first `<script>`.
 
+Contact form delivery: paste your free [Web3Forms](https://web3forms.com) access key into `const W3F_KEY = ""` (same place). With a key, messages are emailed to you directly from any device; without one, the form opens the visitor's email app. A hidden honeypot field filters simple spam bots.
+
 ## License
 The code is released under the [MIT License](LICENSE). The portrait (`leana.webp`) and personal details are not covered by it: please don't reuse them.
